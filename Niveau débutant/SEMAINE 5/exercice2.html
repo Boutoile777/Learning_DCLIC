@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exercice 2 - Math</title>
+</head>
+<body>
+  <h2>Manipulation des nombres</h2>
+  <input type="number" id="nombre" placeholder="Entrez un nombre" oninput="calculer()">
+  <p id="racine"></p>
+  <p id="arrondi"></p>
+
+  <button onclick="Aleatoire()">Nombre aléatoire (1-100)</button>
+  <p id="aleatoire1"></p>
+
+  <button onclick="Aleatoire2(10, 50)">Nombre aléatoire (10-50)</button>
+  <p id="aleatoire2"></p>
+
+  <script>
+    function calculer() {
+      const n = parseFloat(document.getElementById("nombre").value);
+      if (!isNaN(n)) {
+        document.getElementById("racine").textContent = "Racine carrée : " + Math.sqrt(n);
+        document.getElementById("arrondi").textContent = "Arrondi : " + Math.round(n);
+      }
+    }
+
+    function Aleatoire() {
+      const rand = Math.floor(Math.random() * 100) + 1;
+      document.getElementById("aleatoire1").textContent = "Aléatoire (1-100) : " + rand;
+    }
+
+    function Aleatoire2(min, max) {
+      const rand = Math.floor(Math.random() * (max - min + 1)) + min;
+      document.getElementById("aleatoire2").textContent = `Aléatoire (${min}-${max}) : ${rand}`;
+    }
+  </script>
+</body>
+</html>

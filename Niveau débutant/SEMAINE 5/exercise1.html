@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exercice 1 - Chaînes</title>
+</head>
+<body>
+  <h2>Manipulation de chaînes</h2>
+  <input type="text" id="texte" placeholder="Entrez une chaîne" oninput="analyserTexte()">
+  <p id="longueur"></p>
+  <p id="souschaine"></p>
+
+  <script>
+    function analyserTexte() {
+      let texte = document.getElementById("texte").value;
+      document.getElementById("longueur").textContent = "Longueur : " + texte.length;
+      document.getElementById("souschaine").textContent = "3 premiers caractères : " + texte.substring(0, 3);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calculateur de prêt hypothécaire</title>
+</head>
+<body>
+  <h2>Calculateur de prêt</h2>
+  <label>Montant du prêt : <input type="number" id="montant"></label><br>
+  <label>Taux d'intérêt annuel (%) : <input type="number" id="taux"></label><br>
+  <label>Durée (en années) : <input type="number" id="duree"></label><br>
+  <button onclick="calculer()">Calculer</button>
+
+  <p id="resultat"></p>
+
+  <script>
+    function calculer() {
+      const P = parseFloat(document.getElementById("montant").value);
+      const tauxAnnuel = parseFloat(document.getElementById("taux").value);
+      const dureeAnnees = parseInt(document.getElementById("duree").value);
+
+      if (P <= 0 || isNaN(P)) {
+        alert("Le montant du prêt doit être un nombre positif.");
+        return;
+      }
+
+      if (tauxAnnuel <= 0 || isNaN(tauxAnnuel)) {
+        alert("Le taux d'intérêt doit être un nombre positif.");
+        return;
+      }
+
+      if (dureeAnnees <= 0 || isNaN(dureeAnnees)) {
+        alert("La durée doit être un entier positif.");
+        return;
+      }
+
+      const r = (tauxAnnuel / 100) / 12;
+      const n = dureeAnnees * 12;
+      const M = P * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      document.getElementById("resultat").textContent = "Paiement mensuel : " + M.toFixed(2) + " €";
+    }
+  </script>
+</body>
+</html>

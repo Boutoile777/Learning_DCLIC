@@ -1,0 +1,29 @@
+/* Thème Jour */
+.jour {
+    background-color: lightgray;
+    color: black;
+}
+
+/* Thème Nuit */
+.nuit {
+    background-color: black;
+    color: white;
+}
+
+/* Exemple pour Version 1 : Thème Bleu */
+.bleu {
+    background-color: #0d6efd;
+    color: white;
+}
+
+/* Exemple pour Version 1 : Thème Vert */
+.vert {
+    background-color: #198754;
+    color: white;
+}
+
+button {
+    margin: 5px;
+    padding: 10px;
+    cursor: pointer;
+}

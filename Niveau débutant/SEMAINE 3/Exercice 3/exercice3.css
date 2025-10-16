@@ -1,0 +1,29 @@
+/* 4. Fond du <body> */
+body {
+  background-color: #f9f9f9; /* Couleur douce */
+}
+
+/* 6. Mettre le 2e paragraphe en gras */
+#important {
+  font-weight: bold;
+}
+
+/* 7. Mettre le 1er paragraphe en italique */
+.italique {
+  font-style: italic;
+}
+
+/* 9. Texte bleu pour les éléments de classe "item-highlight" */
+.item-highlight {
+  color: blue;
+}
+
+/* 10. Cibler les classes commençant par "a" */
+[class^="a"] {
+  background-color: yellow;
+}
+
+/* 11. Cibler les classes finissant par "date" */
+[class$="date"] {
+  background-color: lightgreen;
+}

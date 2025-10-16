@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 3 - Nombres, Boucles et Motifs</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+    h2 {
+      margin-top: 40px;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    pre {
+      background-color: #f0f0f0;
+      padding: 10px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Exercice 3 - Nombres, Boucles et Motifs</h1>
+
+  <!-- Exercice 1 -->
+  <h2>1. Afficher les nombres premiers entre 1 et 100</h2>
+  <button onclick="afficherNombresPremiers()">Afficher</button>
+  <pre id="result1"></pre>
+
+  <!-- Exercice 2 -->
+  <h2>2. Afficher les facteurs d’un nombre</h2>
+  <button onclick="afficherFacteurs()">Afficher</button>
+  <pre id="result2"></pre>
+
+  <!-- Exercice 3 -->
+  <h2>3. Moyenne des nombres positifs</h2>
+  <button onclick="calculerMoyenne()">Calculer</button>
+  <pre id="result3"></pre>
+
+  <!-- Exercice 4 -->
+  <h2>4. Motif triangulaire en étoiles</h2>
+  <button onclick="afficherMotif()">Générer</button>
+  <pre id="result4"></pre>
+
+  <script>
+    // Exercice 1
+    function afficherNombresPremiers() {
+      let premiers = [];
+      for (let i = 2; i <= 100; i++) {
+        let estPremier = true;
+        for (let j = 2; j <= Math.sqrt(i); j++) {
+          if (i % j === 0) {
+            estPremier = false;
+            break;
+          }
+        }
+        if (estPremier) {
+          premiers.push(i);
+        }
+      }
+      document.getElementById("result1").textContent = "Nombres premiers entre 1 et 100 :\n" + premiers.join(", ");
+    }
+
+    // Exercice 2
+    function afficherFacteurs() {
+      let nombre = prompt("Entrez un nombre entier positif :");
+      nombre = Number(nombre);
+      if (isNaN(nombre) || nombre <= 0) {
+        alert("Veuillez entrer un nombre entier positif.");
+        return;
+      }
+      let facteurs = [];
+      for (let i = 1; i <= nombre; i++) {
+        if (nombre % i === 0) {
+          facteurs.push(i);
+        }
+      }
+      document.getElementById("result2").textContent = "Facteurs de " + nombre + " :\n" + facteurs.join(", ");
+    }
+
+    // Exercice 3
+    function calculerMoyenne() {
+      let somme = 0;
+      let compteur = 0;
+      let saisie;
+      do {
+        saisie = prompt("Entrez un nombre positif (ou un nombre négatif pour arrêter) :");
+        let nombre = Number(saisie);
+        if (isNaN(nombre)) {
+          alert("Veuillez entrer un nombre valide.");
+          continue;
+        }
+        if (nombre >= 0) {
+          somme += nombre;
+          compteur++;
+        }
+      } while (saisie !== null && Number(saisie) >= 0);
+
+      if (compteur === 0) {
+        document.getElementById("result3").textContent = "Aucun nombre positif saisi.";
+      } else {
+        let moyenne = somme / compteur;
+        document.getElementById("result3").textContent = "Moyenne des " + compteur + " nombres saisis : " + moyenne.toFixed(2);
+      }
+    }
+
+    // Exercice 4
+    function afficherMotif() {
+      let hauteur = prompt("Entrez la hauteur du triangle (nombre entier positif) :");
+      hauteur = Number(hauteur);
+      if (isNaN(hauteur) || hauteur <= 0) {
+        alert("Veuillez entrer un nombre entier positif.");
+        return;
+      }
+
+      let motif = "";
+      for (let i = 1; i <= hauteur; i++) {
+        let etoiles = "*".repeat(2 * i - 1);
+        motif += etoiles + "\n";
+      }
+
+      document.getElementById("result4").textContent = motif;
+    }
+  </script>
+
+</body>
+</html>

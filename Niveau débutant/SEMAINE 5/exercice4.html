@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice 4 - Manipulation de tableaux</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        input, button { margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Manipulation de Tableaux (Array)</h1>
+
+    <p>Tableau actuel : <span id="tableau"></span></p>
+
+    <div>
+        <input type="number" id="valeurAjout" placeholder="Valeur à ajouter">
+        <button onclick="ajouterElement()">Ajouter</button>
+    </div>
+
+    <div>
+        <input type="number" id="valeurSuppression" placeholder="Valeur à supprimer">
+        <button onclick="supprimerElement()">Supprimer</button>
+    </div>
+
+    <div>
+        <button onclick="trierTableau()">Trier le tableau</button>
+    </div>
+
+    <script>
+        // Tableau initial
+        let nombres = [10, 5, 42, 18, 7];
+
+        function afficherTableau() {
+            document.getElementById("tableau").textContent = nombres.join(", ");
+        }
+
+        function ajouterElement() {
+            const valeur = parseInt(document.getElementById("valeurAjout").value);
+            if (!isNaN(valeur)) {
+                nombres.push(valeur);
+                afficherTableau();
+            }
+        }
+
+        function supprimerElement() {
+            const valeur = parseInt(document.getElementById("valeurSuppression").value);
+            const index = nombres.indexOf(valeur);
+            if (index !== -1) {
+                nombres.splice(index, 1);
+                afficherTableau();
+            } else {
+                alert("Valeur non trouvée dans le tableau.");
+            }
+        }
+
+        function trierTableau() {
+            nombres.sort((a, b) => a - b); // Tri croissant
+            afficherTableau();
+        }
+
+        // Afficher le tableau initial
+        afficherTableau();
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exercice 3 - Dates</title>
+</head>
+<body>
+  <h2>Manipulation des dates</h2>
+  <input type="text" id="dateInput" placeholder="JJ-MM-AAAA">
+  <button onclick="analyserDate()">Analyser</button>
+
+  <p id="jour"></p>
+  <p id="mois"></p>
+  <p id="annee"></p>
+  <p id="difference"></p>
+
+  <script>
+    function analyserDate() {
+      const input = document.getElementById("dateInput").value;
+      const [jour, mois, annee] = input.split("-");
+      const dateEntree = new Date(`${annee}-${mois}-${jour}`);
+      const maintenant = new Date();
+
+      document.getElementById("jour").textContent = "Jour : " + dateEntree.getDate();
+      document.getElementById("mois").textContent = "Mois : " + (dateEntree.getMonth() + 1);
+      document.getElementById("annee").textContent = "Année : " + dateEntree.getFullYear();
+
+      const diffJours = Math.floor((maintenant - dateEntree) / (1000 * 60 * 60 * 24));
+      document.getElementById("difference").textContent = "Différence en jours : " + diffJours;
+    }
+  </script>
+</body>
+</html>

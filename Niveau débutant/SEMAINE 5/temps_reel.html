@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Horloge en temps réel</title>
+</head>
+<body>
+  <h2>Horloge</h2>
+  <input type="text" id="horloge" readonly>
+
+  <script>
+    function actualiserHeure() {
+      const maintenant = new Date();
+      const heure = maintenant.getHours().toString().padStart(2, '0');
+      const minute = maintenant.getMinutes().toString().padStart(2, '0');
+      const seconde = maintenant.getSeconds().toString().padStart(2, '0');
+      document.getElementById("horloge").value = `${heure}:${minute}:${seconde}`;
+      setTimeout(actualiserHeure, 1000);
+    }
+    actualiserHeure();
+  </script>
+</body>
+</html>

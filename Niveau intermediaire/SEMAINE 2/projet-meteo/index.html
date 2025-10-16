@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Météo Locale Interactive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🌦 Météo Locale Interactive</h1>
+        <button id="toggleTheme">🌙 Mode sombre/clair</button>
+    </header>
+
+    <main>
+        <section class="actions">
+            <button id="getLocation">📍 Obtenir ma position</button>
+            <button id="showLast">📂 Dernières données</button>
+        </section>
+
+        <p id="status"></p>
+
+        <section id="weatherCard" class="card hidden">
+            <h2 id="city"></h2>
+            <p id="description"></p>
+            <p id="temperature"></p>
+            <canvas id="weatherChart" width="400" height="200"></canvas>
+        </section>
+
+        <section class="card hidden" id="historySection">
+            <h3>Historique</h3>
+            <ul id="historyList"></ul>
+        </section>
+    </main>
+
+    <div id="loader" class="hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

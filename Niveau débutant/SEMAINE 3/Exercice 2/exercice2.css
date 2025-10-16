@@ -1,0 +1,30 @@
+/* 4. Fond pour la section .container */
+.container {
+  background-color: #c7e0f6; /* Couleur bleu clair */
+}
+
+/* 6. Styles pour .box */
+.box {
+  border: 1px solid black;
+  background-color: white;
+}
+
+/* 7. Texte bleu pour .box-highlight */
+.box-highlight {
+  color: blue;
+}
+
+/* 9. Texte vert pour les éléments de classe .list-item */
+.list-item {
+  color: green;
+}
+
+/* 10. Marge de 10px pour tous les <div> */
+div {
+  margin: 10px;
+}
+
+/* 11. Texte rouge pour tous les <p> */
+p {
+  color: red;
+}

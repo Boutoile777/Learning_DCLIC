@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 2 - Boucles et Logique</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+    h2 {
+      margin-top: 40px;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    pre {
+      background-color: #f0f0f0;
+      padding: 10px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Exercice 2 - Boucles et Logique</h1>
+
+  <!-- Exercice 1 -->
+  <h2>1. Afficher les nombres de 1 à 10 (for)</h2>
+  <button onclick="afficherUnADix()">Afficher</button>
+  <pre id="result1"></pre>
+
+  <!-- Exercice 2 -->
+  <h2>2. Somme des entiers de 1 à 100 (while)</h2>
+  <button onclick="sommeUnA100()">Calculer</button>
+  <pre id="result2"></pre>
+
+  <!-- Exercice 3 -->
+  <h2>3. Deviner un nombre secret (do-while)</h2>
+  <button onclick="devinerNombre()">Jouer</button>
+
+  <!-- Exercice 4 -->
+  <h2>4. Séquence de Fibonacci (N termes)</h2>
+  <button onclick="genererFibonacci()">Générer</button>
+  <pre id="result4"></pre>
+
+  <script>
+    // Exercice 1
+    function afficherUnADix() {
+      let resultat = "";
+      for (let i = 1; i <= 10; i++) {
+        resultat += i + " ";
+      }
+      document.getElementById("result1").textContent = resultat.trim();
+    }
+
+    // Exercice 2
+    function sommeUnA100() {
+      let somme = 0;
+      let i = 1;
+      while (i <= 100) {
+        somme += i;
+        i++;
+      }
+      document.getElementById("result2").textContent = "Somme des nombres de 1 à 100 : " + somme;
+    }
+
+    // Exercice 3
+    function devinerNombre() {
+      const secret = Math.floor(Math.random() * 100) + 1;
+      let supposition;
+      do {
+        supposition = prompt("Devinez le nombre secret entre 1 et 100 :");
+        supposition = Number(supposition);
+        if (supposition < secret) {
+          alert("C'est plus grand !");
+        } else if (supposition > secret) {
+          alert("C'est plus petit !");
+        } else if (!isNaN(supposition)) {
+          alert("Bravo ! Vous avez trouvé le nombre secret : " + secret);
+        } else {
+          alert("Veuillez entrer un nombre valide.");
+        }
+      } while (supposition !== secret);
+    }
+
+    // Exercice 4
+    function genererFibonacci() {
+      let n = prompt("Combien de termes de Fibonacci voulez-vous générer ?");
+      n = Number(n);
+      if (isNaN(n) || n <= 0) {
+        alert("Veuillez entrer un nombre entier positif.");
+        return;
+      }
+
+      let fib = [0, 1];
+      let resultat = "0 1";
+
+      for (let i = 2; i < n; i++) {
+        fib[i] = fib[i - 1] + fib[i - 2];
+        resultat += " " + fib[i];
+      }
+
+      if (n === 1) resultat = "0";
+      else if (n === 2) resultat = "0 1";
+
+      document.getElementById("result4").textContent = "Séquence Fibonacci (" + n + " termes) :\n" + resultat;
+    }
+  </script>
+
+</body>
+</html>
